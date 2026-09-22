@@ -41,6 +41,8 @@ message UpsertRequest {
   repeated Point points = 2;
 }
 message UpsertResponse {
+  // number of points received. a batch that repeats an id counts it each
+  // time, and the last vector for that id wins.
   uint64 upserted = 1;
 }
 

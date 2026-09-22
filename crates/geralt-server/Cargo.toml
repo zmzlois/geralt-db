@@ -8,9 +8,13 @@ license.workspace = true
 [dependencies]
 geralt-core.workspace = true
 tokio.workspace = true
+tokio-stream.workspace = true
 tonic.workspace = true
 tonic-prost.workspace = true
 prost.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
 
 [build-dependencies]
 tonic-prost-build.workspace = true

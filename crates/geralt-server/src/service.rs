@@ -127,7 +127,9 @@ fn to_status(err: GeraltError) -> Status {
     match err {
         GeraltError::CollectionNotFound(_) => Status::not_found(message),
         GeraltError::CollectionExists(_) => Status::already_exists(message),
-        GeraltError::DimensionMismatch { .. } | GeraltError::InvalidDimension => {
+        GeraltError::DimensionMismatch { .. }
+        | GeraltError::InvalidDimension
+        | GeraltError::InvalidName => {
             Status::invalid_argument(message)
         }
         GeraltError::Io(_) | GeraltError::Encoding(_) => Status::internal(message),

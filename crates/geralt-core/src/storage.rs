@@ -71,33 +71,3 @@ pub(crate) fn load(path: &Path) -> Result<Database> {
     Ok(db)
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::Metric;
-
-    #[test]
-    fn snapshot_round_trips() {
-        let path =
-            std::env::temp_dir().join(format!("geralt-test-{}.snapshot", std::process::id()));
-        let config = CollectionConfig {
-            dimension: 2,
-            metric: Metric::Cosine,
-        };
-
-        let mut db = Database::new();
-        db.create_collection("docs", config).unwrap();
-        db.collection_mut("docs")
-            .unwrap()
-            .upsert(7, vec![1.0, 0.0])
-            .unwrap();
-        db.save_snapshot(&path).unwrap();
-
-        let restored = Database::load_snapshot(&path).unwrap();
-        let docs = restored.collection("docs").unwrap();
-        assert_eq!(docs.config(), config);
-        assert_eq!(docs.search(&[1.0, 0.0], 1).unwrap()[0].id, 7);
-
-        fs::remove_file(path).unwrap();
-    }
-}

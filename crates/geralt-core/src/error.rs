@@ -12,6 +12,9 @@ pub enum GeraltError {
     #[error("collection `{0}` already exists")]
     CollectionExists(String),
 
+    #[error("collection name must not be empty")]
+    InvalidName,
+
     #[error("dimension must be greater than zero")]
     InvalidDimension,
 

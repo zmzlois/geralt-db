@@ -234,6 +234,7 @@ version = "0.1.0"
 dependencies = [
  "postcard",
  "serde",
+ "tempfile",
  "thiserror",
 ]
 
@@ -243,7 +244,9 @@ version = "0.1.0"
 dependencies = [
  "geralt-core",
  "prost",
+ "tempfile",
  "tokio",
+ "tokio-stream",
  "tonic",
  "tonic-prost",
  "tonic-prost-build",

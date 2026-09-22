@@ -18,6 +18,9 @@ impl Database {
     }
 
     pub fn create_collection(&mut self, name: &str, config: CollectionConfig) -> Result<()> {
+        if name.trim().is_empty() {
+            return Err(GeraltError::InvalidName);
+        }
         if self.collections.contains_key(name) {
             return Err(GeraltError::CollectionExists(name.to_owned()));
         }
