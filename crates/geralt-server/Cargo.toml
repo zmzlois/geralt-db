@@ -1,0 +1,16 @@
+[package]
+name = "geralt-server"
+description = "grpc server for geralt-db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+geralt-core.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+tonic-prost.workspace = true
+prost.workspace = true
+
+[build-dependencies]
+tonic-prost-build.workspace = true
